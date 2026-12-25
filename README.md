@@ -12,13 +12,22 @@ Download the latest release from the [Releases](https://github.com/digitalibrary
 
 ---
 
-## 2. `.env` Configuration Steps
+## 2. First-Run Setup (New PC)
 
-For security, real database and Koha credentials are **not** bundled in the Windows installer. Before signing in, create a `.env` file on the target Windows PC.
+For security, real PostgreSQL and Koha credentials are **not** bundled in the Windows installer.
 
-### Step 1: Create the `.env` File
+### Option A: Built-In Connection Setup Window (Recommended)
+1. Launch **WKU Library Gate**.
+2. On first run (when configuration is missing), the **Connection Setup** window opens automatically.
+3. Enter your PostgreSQL and Koha server settings.
+4. Click **Test PostgreSQL** and **Test Koha** to verify each service independently.
+5. Click **Save & Connect**. Settings are saved securely to `%APPDATA%\WKU Library Gate\.env`.
 
-Create a plain text file named `.env` with the following template and replace the placeholder values with your PostgreSQL and Koha server details:
+> You can reopen this window anytime by right-clicking the Windows system tray icon and choosing **Connection Setup...**.
+
+### Option B: Manual `.env` Configuration
+
+Create a plain text file named `.env` with the following template and fill in your PostgreSQL and Koha server details:
 
 ```env
 # PostgreSQL Configuration
@@ -52,20 +61,20 @@ KOHA_API_TIMEOUT=10000
 
 > **Windows Tip:** If using Notepad, choose **Save as type: All Files (`*.*`)** and enter `.env` as the filename so Windows does not save it as `.env.txt`.
 
-### Step 2: Place `.env` in the Application Path
-
-WKU Library Gate checks for `.env` in the following order of priority:
-
+#### `.env` Placement Priority
 1. **`LABPC_ENV_FILE`** environment variable (if explicitly set)
 2. **Current working directory** (`.env`)
-3. **Next to the `.exe`** *(recommended for portable `.exe` or per-PC deployment)* — place `.env` in the same folder as `WKU Library Gate.exe` or `WKU-Library-Gate-<version>-x64-portable.exe`
+3. **Next to the `.exe`** *(recommended for portable `.exe`)* — place `.env` in the same folder as `WKU Library Gate.exe` or `WKU-Library-Gate-<version>-x64-portable.exe`
 4. **Electron `resources` folder** inside the installation directory
-5. **Windows AppData** *(default writable fallback)*:
-   - Press `Win + R`, type `%APPDATA%\LabManager`, and press **Enter**
-   - Place `.env` at `C:\Users\<YourUser>\AppData\Roaming\LabManager\.env`
+5. **Windows AppData** *(default writable location)*:
+   - Press `Win + R`, type `%APPDATA%\WKU Library Gate`, and press **Enter**
+   - Place `.env` at `C:\Users\<YourUser>\AppData\Roaming\WKU Library Gate\.env`
 
-### Step 3: Restart & Verify Connection
+*(Upgrades automatically migrate existing `.env` and preferences from legacy `%APPDATA%\LabManager` when missing.)*
 
+---
+
+## 3. Verify Connection
 1. Fully **close and reopen** WKU Library Gate (if minimized to the system tray, right-click the tray icon and select **Exit**, then launch it again).
 2. On the Login screen, click the connection status pill (**Connected** / **Backend unavailable**) to open **Service Diagnostics**.
 3. Confirm that **Backend API**, **PostgreSQL**, and **Koha REST API** all show **Connected**.
